@@ -46,6 +46,8 @@ const allPages = [
     // section heading: keep the portrait in view and reveal the opening copy.
     desktopOffsetY: 350,
   },
+  { id: 'design-engineer', path: '/design-engineer', selector: '.design-engineer h1', locale: 'ru' },
+  { id: 'product-designer', path: '/product-designer', selector: '.product-designer h1', locale: 'ru' },
   { id: 'contact', path: '/#contact', selector: '#contact' },
 ]
 
@@ -110,6 +112,7 @@ if (bwOnly) {
     await mkdir(localeOutDir(locale), { recursive: true })
     for (const spec of jobs) {
       for (const item of pages) {
+        if (item.locale && item.locale !== locale) continue
         const colorFile = path.join(localeOutDir(locale), colorName(item.id, spec.suffix))
         console.log(`bw from ${locale}/${colorName(item.id, spec.suffix)}`)
         const buf = await readFile(colorFile)
@@ -131,6 +134,7 @@ async function capturePass(spec, locale) {
     userAgent: spec.mobile ? IPHONE_UA : undefined,
   })
   for (const item of pages) {
+    if (item.locale && item.locale !== locale) continue
     // Grayscale baking replaces the document. Start each route in a new tab
     // so another home hash cannot navigate within that temporary image page.
     const page = await context.newPage()

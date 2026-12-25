@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="636" height="410" viewBox="0 0 636 410" color="#86ead4">
+  <title>GGFLEX — gg</title>
+  <desc>Two identical vector glyphs traced from the approved reference, with a transparent ribbon fold.</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="366.514" x2="69.623" y2="501.050" gradientUnits="userSpaceOnUse">
+      <stop offset="0.0000" stop-color="currentColor" stop-opacity="1.0000"/>
+      <stop offset="0.2570" stop-color="currentColor" stop-opacity="0.8900"/>
+      <stop offset="0.5050" stop-color="currentColor" stop-opacity="0.8048"/>
+      <stop offset="0.7520" stop-color="currentColor" stop-opacity="0.6080"/>
+      <stop offset="1.0000" stop-color="currentColor" stop-opacity="0.4535"/>
+    </linearGradient>
+    <linearGradient id="fold-shadow" x1="51.721" y1="351" x2="323.949" y2="387.081" gradientUnits="userSpaceOnUse">
+      <stop offset="0.0000" stop-color="#000" stop-opacity="1.0000"/>
+      <stop offset="0.1300" stop-color="#000" stop-opacity="0.9311"/>
+      <stop offset="0.2700" stop-color="#000" stop-opacity="0.8601"/>
+      <stop offset="0.4000" stop-color="#000" stop-opacity="0.7609"/>
+      <stop offset="0.5400" stop-color="#000" stop-opacity="0.5109"/>
+      <stop offset="0.6800" stop-color="#000" stop-opacity="0.2209"/>
+      <stop offset="0.8200" stop-color="#000" stop-opacity="0.0000"/>
+      <stop offset="1.0000" stop-color="#000" stop-opacity="0.0000"/>
+    </linearGradient>
+    <linearGradient id="crease" x1="0" y1="298.655" x2="0" y2="331.933" gradientUnits="userSpaceOnUse">
+      <stop offset="0.0000" stop-color="#fff" stop-opacity="0.0000"/>
+      <stop offset="1.0000" stop-color="#fff" stop-opacity="1.0000"/>
+    </linearGradient>
+    <mask id="crease-strength" maskUnits="userSpaceOnUse" x="0" y="0" width="327" height="410" style="mask-type:luminance">
+      <path d="M0 0H327V410H0Z" fill="url(#crease)"/>
+    </mask>
+    <mask id="fold" maskUnits="userSpaceOnUse" x="0" y="0" width="327" height="410" style="mask-type:luminance">
+      <path d="M0 0H327V410H0Z" fill="#fff"/>
+      <path d="M0 0H327V410H0Z" fill="url(#fold-shadow)" mask="url(#crease-strength)"/>
+    </mask>
+    <g id="glyph" mask="url(#fold)">
+      <path d="M 285.31 10.31 C 287.14 10.37 288.97 10.43 290.86 10.49 C 310.75 12.47 317 26.96 317 45 C 310.92 72.36 289.33 70.15 266.45 69.58 C 264.32 69.72 262.19 69.86 260 70 C 261.65 71.65 263.3 73.3 265 75 C 277.84 87.84 279.15 101.43 279.25 118.87 C 279.27 121.7 279.3 124.52 279.33 127.43 C 277.02 187.76 224.5 208.43 170.98 208.23 C 169 208.23 167.03 208.23 164.99 208.23 C 160.84 208.22 156.69 208.22 152.54 208.2 C 146.19 208.19 139.84 208.18 133.49 208.18 C 129.45 208.18 125.4 208.17 121.35 208.17 C 119.46 208.16 117.57 208.16 115.62 208.16 C 101.59 208.11 101.59 208.11 95.42 206.93 C 91 207 91 207 91 216 C 97.22 226.37 104.5 226.12 115.5 226.16 C 117.92 226.17 120.33 226.18 122.82 226.19 C 125.44 226.19 128.07 226.2 130.77 226.21 C 136.32 226.24 141.86 226.27 147.4 226.29 C 156.15 226.34 164.9 226.37 173.65 226.4 C 182.09 226.43 190.53 226.47 198.96 226.52 C 200.26 226.52 200.26 226.52 206.82 226.53 C 265.38 226.92 304.59 248.85 304.27 311.35 C 301.64 374.41 243.43 397.56 188.57 397.4 C 186.38 397.4 184.19 397.4 181.94 397.4 C 177.34 397.41 172.74 397.4 168.14 397.39 C 161.15 397.37 154.16 397.39 147.17 397.41 C 142.68 397.41 138.19 397.4 133.69 397.4 C 132.66 397.4 132.66 397.4 127.44 397.41 C 73.31 397.31 24.31 384.31 24.31 352.31 C 24.31 338.31 39.31 332.31 57.31 330.31 C 77.31 328.31 97.31 327.31 113.57 326.47 C 118.04 326.4 122.51 326.33 126.97 326.26 C 134.05 326.16 141.13 326.06 148.21 325.97 C 155.01 325.88 161.82 325.77 168.63 325.66 C 169.69 325.65 169.69 325.65 175.05 325.59 C 190.94 325.32 205 324.62 205 306 C 200.01 296.03 193.29 294.37 182.59 294.37 C 180.54 294.36 178.49 294.34 176.38 294.33 C 174.18 294.34 171.97 294.35 169.7 294.36 C 167.42 294.35 165.13 294.34 162.77 294.33 C 155.45 294.3 148.13 294.3 140.81 294.31 C 133.54 294.3 126.26 294.28 118.99 294.26 C 114.47 294.24 109.94 294.24 105.42 294.25 C 63.42 294.17 13.61 286.53 11.69 234.56 C 12.48 212.9 24.53 195.21 47 192 C 43 188 43 188 38.81 184.87 C 0.41 153.96 3.48 85.6 31 48.62 C 61.7 13.13 104.39 12.64 147.81 12.81 C 150.97 12.81 154.13 12.81 157.38 12.81 C 204.41 12.9 204.41 12.9 224 20.25 C 231.47 21.37 234.42 17.69 240 13 C 253.59 7.56 270.84 9.84 285.31 10.31 Z M 117.5 87.5 H 174 C 189 87.5 196.5 95.5 196.5 110 V 118 C 196.5 133 189 140.5 174 140.5 H 118 C 102 140.5 95.5 133 95.5 118.5 V 110 C 95.5 96 103 87.5 117.5 87.5 Z" fill="url(#body)" fill-rule="evenodd"/>
+    </g>
+  </defs>
+  <use href="#glyph"/>
+  <use href="#glyph" transform="translate(309)"/>
+</svg>

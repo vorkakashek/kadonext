@@ -192,7 +192,7 @@ export default defineNuxtConfig({
     // without doing compression work at request time.
     compressPublicAssets: true,
     prerender: {
-      routes: [...contentRoutes, ...localizedContentRoutes, '/robots.txt', '/sitemap.xml'],
+      routes: [...contentRoutes, ...localizedContentRoutes, '/ru/design-engineer', '/ru/product-designer', '/robots.txt', '/sitemap.xml'],
     },
   },
 

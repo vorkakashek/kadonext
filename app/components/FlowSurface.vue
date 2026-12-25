@@ -847,9 +847,13 @@ function ensureLoop() {
   if (!raf) raf = requestAnimationFrame(tick)
 }
 
+// Server and first client render share the same inset. Measure the actual
+// clipping mode after mount and refresh it on viewport breakpoint changes.
+const rectangularClip = ref(false)
 function measure() {
   const el = root.value
   if (!el) return
+  rectangularClip.value = skipOrganicClip()
   const rect = el.getBoundingClientRect()
   const nextW = Math.max(1, rect.width)
   const nextH = Math.max(1, rect.height)
@@ -976,10 +980,10 @@ onActivated(() => {
   measure()
   ensureLoop()
 })
-const overscanPx = computed(() => (skipOrganicClip() ? 0 : EDGE_OVERSCAN))
+const overscanPx = computed(() => (rectangularClip.value ? 0 : EDGE_OVERSCAN))
 const overscanBoxStyle = computed(() => {
   const o = overscanPx.value
-  const noClip = skipOrganicClip()
+  const noClip = rectangularClip.value
   return {
     top: `-${o}px`,
     left: `-${o}px`,

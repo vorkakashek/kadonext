@@ -18,6 +18,7 @@ import { CHIP_FIT_EASE, CHIP_FIT_S } from '~/utils/chipFit'
 import { setChipBgOrigin } from '~/utils/chipHoverBg'
 
 const { locale, t } = useI18n()
+const visibleFrames = computed(() => canvasFrames.filter(frame => !frame.locale || frame.locale === locale.value))
 const localePath = useLocalePath()
 const {
   activeSection,
@@ -87,7 +88,7 @@ let hoverClearTimer = 0
 const previewId = computed(() => hoverId.value ?? shownCurrentId.value)
 
 const previewFrame = computed(
-  () => canvasFrames.find((f) => f.id === previewId.value) ?? null,
+  () => visibleFrames.value.find((f) => f.id === previewId.value) ?? null,
 )
 
 /** Shots that have appeared stay parked under the next enter (no fade-out). */
@@ -1347,11 +1348,12 @@ onUnmounted(() => {
         <div ref="deskEl" class="page-canvas__desk">
           <nav
             class="pc-links"
+            :class="{ 'pc-links--extended': visibleFrames.length > 6 }"
             :aria-label="t('navigation.pagesLabel')"
             @pointerleave="onLinkLeave"
           >
             <div
-              v-for="frame in canvasFrames"
+              v-for="(frame, index) in visibleFrames"
               :key="frame.id"
               class="pc-link-shell"
               :class="{
@@ -1378,7 +1380,7 @@ onUnmounted(() => {
                 <span class="chip-scale-bg" aria-hidden="true">
                   <span class="chip-scale-bg__fill" />
                 </span>
-                <span class="pc-link__index">{{ frame.index }}</span>
+                <span class="pc-link__index">{{ String(index + 1).padStart(2, '0') }}</span>
                 <span class="pc-link__label">{{ t(frame.labelKey) }}</span>
               </button>
             </div>
@@ -1391,7 +1393,7 @@ onUnmounted(() => {
             aria-hidden="true"
           >
             <div class="pc-preview__sheet">
-              <template v-for="frame in canvasFrames" :key="frame.id">
+              <template v-for="frame in visibleFrames" :key="frame.id">
                 <img
                   v-if="previewShotShown(frame.id)"
                   class="pc-preview__shot"
@@ -1804,6 +1806,19 @@ onUnmounted(() => {
   .pc-link__label {
     font-size: clamp(2.35rem, 4.6vw, 4rem);
   }
+}
+
+.pc-links--extended {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.page-canvas .pc-links--extended .pc-link__label {
+  font-size: clamp(1.375rem, min(5.8svh, 12cqw - 0.7rem), 4rem);
+}
+
+.pc-links--extended .pc-link-shell {
+  padding-block: clamp(0.15rem, 1svh - 0.25rem, 0.575rem);
 }
 
 .pc-link--hot .pc-link__label,

@@ -95,6 +95,14 @@
         "label": "author",
         "blurb": "How I work"
       },
+      "designEngineer": {
+        "label": "design engineer",
+        "blurb": "Interface design and frontend development"
+      },
+      "productDesigner": {
+        "label": "product designer",
+        "blurb": "Work tools and mobile apps"
+      },
       "contact": {
         "label": "contact",
         "blurb": "Discuss a project"

@@ -1,0 +1,55 @@
+.motion-control {
+  position: absolute;
+  top: calc(var(--motion-scene-inset-y, 0px) + 1.25rem + env(safe-area-inset-top));
+  right: calc(var(--motion-scene-inset-x, 0px) + 1.25rem + env(safe-area-inset-right));
+  bottom: auto;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.85rem;
+  color: #fff;
+  background: rgba(23, 25, 21, 0.46);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.3s var(--motion-ease, ease),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-control--entry-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .motion-control {
+    backdrop-filter: blur(9px) saturate(1.08);
+    -webkit-backdrop-filter: blur(9px) saturate(1.08);
+  }
+}
+
+.motion-control__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(30deg) scale(1.04);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-control--active .motion-control__icon {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.motion-control__icon--desktop,
+.motion-control--active .motion-control__icon--desktop {
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: none;
+}

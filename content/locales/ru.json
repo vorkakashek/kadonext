@@ -95,6 +95,14 @@
         "label": "автор",
         "blurb": "Личный взгляд и подход"
       },
+      "designEngineer": {
+        "label": "design engineer",
+        "blurb": "Дизайн интерфейсов и фронтенд"
+      },
+      "productDesigner": {
+        "label": "product designer",
+        "blurb": "Рабочие инструменты и мобильные приложения"
+      },
       "contact": {
         "label": "связь",
         "blurb": "Обсудить проект"

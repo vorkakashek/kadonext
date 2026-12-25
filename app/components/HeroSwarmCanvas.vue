@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { DESKTOP_PAUSE_ICON_PATH, DESKTOP_PLAY_ICON_PATH } from '~/utils/sceneControl'
 /**
  * Hero swarm — tilted torus spiral (ring + helix twist), slow plane drift.
  * ≥1200: cursor knocks balls; they return to moving seats.
@@ -195,10 +196,6 @@ const MOTION_INTRO_DURATION_MS = 10000
 const MOTION_INTRO_HIDE_MORPH = 0.15
 const DESKTOP_MOTION_EASE_MS = 520
 const DESKTOP_ICON_MORPH_S = 0.38
-// Tabler player-pause/player-play (MIT); combined paths retain the existing morph.
-const DESKTOP_PAUSE_ICON_PATH = 'M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12 M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12'
-const DESKTOP_PLAY_ICON_PATH = 'M7 4v16l13 -8l-13 -8'
-
 function lerpStops(x: number, stops: number[], values: number[]): number {
   if (x <= stops[0]!) return values[0]!
   const last = stops.length - 1
@@ -2417,6 +2414,7 @@ async function bootScene() {
   </div>
 </template>
 
+<style scoped src="../assets/css/scene-control.css"></style>
 <style scoped>
 .hero-swarm-root {
   position: relative;
@@ -2457,62 +2455,6 @@ async function bootScene() {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.motion-control {
-  position: absolute;
-  top: calc(var(--motion-scene-inset-y, 0px) + 1.25rem + env(safe-area-inset-top));
-  right: calc(var(--motion-scene-inset-x, 0px) + 1.25rem + env(safe-area-inset-right));
-  bottom: auto;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0.25rem;
-  border: 0;
-  border-radius: 0.85rem;
-  color: #fff;
-  background: rgba(23, 25, 21, 0.46);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  pointer-events: auto;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background-color 0.3s var(--motion-ease, ease),
-    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.motion-control--entry-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .motion-control {
-    backdrop-filter: blur(9px) saturate(1.08);
-    -webkit-backdrop-filter: blur(9px) saturate(1.08);
-  }
-}
-
-.motion-control__icon {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform: rotate(30deg) scale(1.04);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.motion-control--active .motion-control__icon {
-  transform: rotate(0deg) scale(1.04);
-}
-
-.motion-control__icon--desktop,
-.motion-control--active .motion-control__icon--desktop {
-  width: 1.5rem;
-  height: 1.5rem;
-  transform: none;
 }
 
 .motion-control__notice {

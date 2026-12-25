@@ -26,8 +26,7 @@ export interface SiteNavFrame {
   section?: HomeSectionId
   labelKey: string
   blurbKey: string
-  /** Display index in canvas (01…). */
-  index: string
+  locale?: LocaleCode
   /** Preview motif class key for CSS miniature (fallback if shot missing). */
   motif: 'home' | 'projects' | 'services' | 'about' | 'contact'
   /** Locale-specific viewport shots used by Page Canvas. */
@@ -49,7 +48,6 @@ export const canvasFrames: SiteNavFrame[] = [
     to: '/',
     labelKey: 'navigation.frames.home.label',
     blurbKey: 'navigation.frames.home.blurb',
-    index: '01',
     motif: 'home',
     previews: previewSet('home'),
   },
@@ -59,7 +57,6 @@ export const canvasFrames: SiteNavFrame[] = [
     to: '/projects',
     labelKey: 'navigation.frames.projects.label',
     blurbKey: 'navigation.frames.projects.blurb',
-    index: '02',
     motif: 'projects',
     previews: previewSet('projects'),
   },
@@ -69,7 +66,6 @@ export const canvasFrames: SiteNavFrame[] = [
     to: '/services',
     labelKey: 'navigation.frames.services.label',
     blurbKey: 'navigation.frames.services.blurb',
-    index: '03',
     motif: 'services',
     previews: previewSet('services'),
   },
@@ -80,7 +76,6 @@ export const canvasFrames: SiteNavFrame[] = [
     section: 'project-formats',
     labelKey: 'navigation.frames.prices.label',
     blurbKey: 'navigation.frames.prices.blurb',
-    index: '04',
     motif: 'services',
     previews: previewSet('prices', 'services'),
   },
@@ -91,9 +86,28 @@ export const canvasFrames: SiteNavFrame[] = [
     section: 'about',
     labelKey: 'navigation.frames.about.label',
     blurbKey: 'navigation.frames.about.blurb',
-    index: '05',
     motif: 'about',
     previews: previewSet('about'),
+  },
+  {
+    id: 'design-engineer',
+    kind: 'page',
+    to: '/design-engineer',
+    locale: 'ru',
+    labelKey: 'navigation.frames.designEngineer.label',
+    blurbKey: 'navigation.frames.designEngineer.blurb',
+    motif: 'about',
+    previews: previewSet('design-engineer'),
+  },
+  {
+    id: 'product-designer',
+    kind: 'page',
+    to: '/product-designer',
+    locale: 'ru',
+    labelKey: 'navigation.frames.productDesigner.label',
+    blurbKey: 'navigation.frames.productDesigner.blurb',
+    motif: 'about',
+    previews: previewSet('product-designer'),
   },
   {
     id: 'contact',
@@ -102,7 +116,6 @@ export const canvasFrames: SiteNavFrame[] = [
     section: 'contact',
     labelKey: 'navigation.frames.contact.label',
     blurbKey: 'navigation.frames.contact.blurb',
-    index: '06',
     motif: 'contact',
     previews: previewSet('contact'),
   },
