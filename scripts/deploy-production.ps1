@@ -208,7 +208,7 @@ done
 
 trap - ERR
 rm -f "$archive" "$candidate" "$backup" /tmp/kadonext-root-__ID__.html /tmp/kadonext-ru-__ID__.html /tmp/kadonext-en-__ID__.html
-exit 0
+exit 0 # Keep the trailing CR added by Windows PowerShell inside this comment.
 '@
   $activateCommand = $activateCommand.Replace('__RELEASE__', $releasePath).Replace('__ARCHIVE__', $remoteArchive).Replace('__NGINX__', $remoteNginxConfig).Replace('__ID__', $releaseId)
 

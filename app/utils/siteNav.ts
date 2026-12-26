@@ -26,7 +26,6 @@ export interface SiteNavFrame {
   section?: HomeSectionId
   labelKey: string
   blurbKey: string
-  locale?: LocaleCode
   /** Preview motif class key for CSS miniature (fallback if shot missing). */
   motif: 'home' | 'projects' | 'services' | 'about' | 'contact'
   /** Locale-specific viewport shots used by Page Canvas. */
@@ -93,7 +92,6 @@ export const canvasFrames: SiteNavFrame[] = [
     id: 'design-engineer',
     kind: 'page',
     to: '/design-engineer',
-    locale: 'ru',
     labelKey: 'navigation.frames.designEngineer.label',
     blurbKey: 'navigation.frames.designEngineer.blurb',
     motif: 'about',
@@ -103,7 +101,6 @@ export const canvasFrames: SiteNavFrame[] = [
     id: 'product-designer',
     kind: 'page',
     to: '/product-designer',
-    locale: 'ru',
     labelKey: 'navigation.frames.productDesigner.label',
     blurbKey: 'navigation.frames.productDesigner.blurb',
     motif: 'about',

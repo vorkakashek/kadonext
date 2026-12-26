@@ -80,6 +80,9 @@ for (const file of files) {
   assertSameShape(serviceReference, serviceSources[file], '$.services', file)
   const services = processLocale(serviceSources[file])
   output.seo.services = Object.fromEntries(Object.entries(services.pages).map(([id, page]) => [id, page.seo]))
+  const portfolio = output.portfolio
+  delete output.portfolio
+  await writeFile(resolve(outputDir, basename(file, '.json') + '.portfolio.json'), JSON.stringify(portfolio, null, 2) + '\n')
   const projectDetails = output.projects?.details
   if (output.projects) delete output.projects.details
   await writeFile(resolve(outputDir, file), `${JSON.stringify(output, null, 2)}\n`)

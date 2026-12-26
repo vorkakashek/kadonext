@@ -15,9 +15,14 @@ export function useSiteSeo() {
   const interactive = computed(() => path.value === '/projects/sidequest/interactive')
   const item = computed(() => cases.value.find(project => `/projects/${project.id}` === path.value))
   const service = computed(() => serviceRoutes.find(entry => entry.path === path.value))
+  const portfolioKey = computed(() => ({
+    '/design-engineer': 'seo.designEngineer',
+    '/product-designer': 'seo.productDesigner',
+  } as Record<string, string>)[path.value])
   const knownPage = computed(() => SITE_PATHS.includes(path.value))
   const indexable = computed(() => isSiteIndexable(config.public.siteIndexable) && knownPage.value)
   const copy = computed<SeoCopy>(() => {
+    if (portfolioKey.value) return tm(portfolioKey.value) as SeoCopy
     if (interactive.value) return tm('seo.sidequestInteractive') as SeoCopy
     const key = service.value ? `seo.services.${service.value.id}` : item.value ? `seo.cases.${item.value.id}` : ({
       '/': 'seo.home', '/projects': 'seo.projects', '/privacy': 'seo.privacy', '/consent': 'seo.consent',
@@ -140,7 +145,7 @@ export function useSiteSeo() {
 
   useHead(() => ({
     htmlAttrs: { lang: locale.value },
-    link: knownPage.value || interactive.value ? [
+    link: knownPage.value || interactive.value || portfolioKey.value ? [
       { key: 'canonical', rel: 'canonical', href: canonical.value },
       { key: 'alternate-ru', rel: 'alternate', hreflang: 'ru', href: siteUrl(localizedPath(path.value, 'ru')) },
       { key: 'alternate-en', rel: 'alternate', hreflang: 'en', href: siteUrl(localizedPath(path.value, 'en')) },

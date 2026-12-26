@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import gsap from 'gsap'
+const copy = usePortfolioCopy()
 const props = defineProps<{
   active: boolean
   photos: { src: string; alt: string }[]
@@ -229,7 +230,7 @@ onBeforeUnmount(() => cleanup?.())
     ref="container"
     class="shots"
     role="group"
-    aria-label="Галерея проекта"
+    :aria-label="copy.gallery"
     @keydown.left.prevent="index === undefined && step(-1)"
     @keydown.right.prevent="index === undefined && step(1)"
   >
@@ -244,10 +245,10 @@ onBeforeUnmount(() => cleanup?.())
     </div>
     <SceneControl v-if="index === undefined" v-model="paused" />
     <div v-if="index === undefined" class="arrows">
-      <button class="motion-control" type="button" aria-label="Предыдущий слайд" @click="step(-1)">
+      <button class="motion-control" type="button" :aria-label="copy.previous" @click="step(-1)">
         <SiteIcon name="arrow-left" :size="22" />
       </button>
-      <button class="motion-control" type="button" aria-label="Следующий слайд" @click="step(1)">
+      <button class="motion-control" type="button" :aria-label="copy.next" @click="step(1)">
         <SiteIcon name="arrow-right" :size="22" />
       </button>
     </div>

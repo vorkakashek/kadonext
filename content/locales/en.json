@@ -46,6 +46,14 @@
     "sidequestInteractive": {
       "title": "SIDEQUEST — try the interactive scene — KADO",
       "description": "Guide a character with your cursor: press buttons, play the radio and turn book pages. A desktop interaction concept by KADO."
+    },
+    "designEngineer": {
+      "title": "Anton Bersenev — Design Engineer",
+      "description": "Interface design and frontend development with Vue and TypeScript. Explore the interactive maps I built for GGFLEX and the Audience website."
+    },
+    "productDesigner": {
+      "title": "Anton Bersenev — Product Designer",
+      "description": "Moscow-based product designer. Explore my work on delivery tracking for BAT, fuel wallets for Trassa and the Keys Store digital marketplace."
     }
   },
   "common": {
@@ -989,5 +997,159 @@
     "enableGyroscopeAndVibrationHint": "Tap to enable the gyroscope and vibration",
     "enabledShort": "on",
     "disabledShort": "off"
+  },
+  "portfolio": {
+    "name": "Anton Bersenev",
+    "location": "Moscow, remote",
+    "download": "Download CV",
+    "telegram": "Message me on Telegram",
+    "since": "Working on the web since 2014",
+    "viewCase": "View the {project} case study",
+    "navigation": "More pages and contact details",
+    "home": "Home",
+    "projects": "Portfolio",
+    "contact": "Contact",
+    "gallery": "Project gallery",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "map": {
+      "title": "Interactive Farm map",
+      "open": "Open the map on GGFLEX",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Back to the motel",
+      "close": "Close marker",
+      "unknown": "Floor unknown",
+      "source": "Source",
+      "all": "All markers",
+      "category": "Marker category",
+      "floors": {
+        "b1": "Basement",
+        "1f": "First floor",
+        "2f": "Second floor"
+      }
+    },
+    "designEngineer": {
+      "intro": "I design and build interfaces. I work in Figma, test complex interactions in the browser and ship products with Vue and TypeScript.",
+      "skillsTitle": "Design and\ndevelopment",
+      "skills": [
+        {
+          "label": "Component states",
+          "text": "I design loading and error states in Figma, build them in Vue and define props and events in TypeScript."
+        },
+        {
+          "label": "Browser prototypes",
+          "text": "I test gestures in code. When you pinch to zoom on a map, for example, the point between your fingers should stay put."
+        },
+        {
+          "label": "Releases",
+          "text": "I use Git and Codex. I set up the Nuxt builds for KADO and GGFLEX and deploy updates myself."
+        }
+      ],
+      "steps": [
+        {
+          "label": "draft",
+          "text": "I place a marker on the map and choose its floor and type. The draft stays in a local SQLite database, hidden from players."
+        },
+        {
+          "label": "check",
+          "text": "I check the marker against the location in the game. At the motel, it’s easy to put a marker on the wrong floor."
+        },
+        {
+          "label": "build",
+          "text": "Verified markers go into the next build of ggflex.com. The editor and database stay on my computer."
+        },
+        {
+          "label": "player map",
+          "text": "Players see only the markers on their chosen floor. They can filter for safes, for example, and open each one for details."
+        }
+      ],
+      "featureTitle": "Inside GGFLEX",
+      "feature": [
+        "I’m building GGFLEX, a set of interactive maps for Arena Breakout: Infinite players. The Farm map alone has over 400 markers.",
+        "I built an editor to place markers and assign them to floors. I save drafts in SQLite and publish each marker once I’ve checked it in the game."
+      ],
+      "demoTitle": "Farm map",
+      "demoLink": "Open the map on ggflex.com",
+      "showcase": "I designed a website for HookahPlace Audience with a menu and table reservations. I built an admin panel so staff can update the menu themselves. I used AI to help write the frontend and backend.",
+      "photos": [
+        "Audience menu on a phone",
+        "Audience homepage on a tablet",
+        "Menu categories on smartphones",
+        "Audience website on a laptop"
+      ],
+      "contact": "I founded KADO. I’m looking for a remote role as a design engineer on a product team.",
+      "mapText": "Markers on different floors of the motel would overlap. When you switch floors, I swap the floor plan and markers while keeping the map position and zoom level the same.",
+      "floors": {
+        "b1": "Basement",
+        "1f": "First floor",
+        "2f": "Second floor"
+      }
+    },
+    "productDesigner": {
+      "intro": "I design internal tools and mobile apps. I study how people work on both sides of the screen and test workflows in Figma and Vue before development starts.",
+      "skillsTitle": "How I work",
+      "skills": [
+        {
+          "label": "Roles and workflows",
+          "text": "At Trassa, the driver picks a wallet, the cashier takes payment and the company sets card limits. I design a different view of the same transaction for each person."
+        },
+        {
+          "label": "Working prototypes",
+          "text": "When a screen depends on data, I build a Vue prototype with Codex to test what happens when conditions change or something goes wrong."
+        },
+        {
+          "label": "Developer handoff",
+          "text": "I put together a UI kit in Figma and document component states. I also write frontend code, so I can work through interactions with developers in the code itself."
+        }
+      ],
+      "steps": [
+        {
+          "label": "requirements",
+          "text": "I used the manager’s brief to identify the delivery data each department needed and where their tasks overlapped."
+        },
+        {
+          "label": "prototype",
+          "text": "I split the delivery workflow into modules and built a prototype to show how each team would use the same data."
+        },
+        {
+          "label": "design",
+          "text": "I designed screens for each department in Figma and kept shared components consistent across modules."
+        },
+        {
+          "label": "Vue build",
+          "text": "I built the frontend in Vue. Each department had its own interface, backed by the same delivery data."
+        }
+      ],
+      "featureTitle": "Delivery tracking\nfor BAT",
+      "feature": [
+        "BAT staff tracked deliveries of promotional materials to retail stores nationwide. Different departments needed different views of the same data.",
+        "I designed a module for each department. Working from the manager’s brief, I built a prototype, designed the screens in Figma and wrote the Vue frontend. Staff used the system every day."
+      ],
+      "demoTitle": "Trassa fuel app",
+      "demoLink": "View designs in Figma",
+      "showcase": "Game buyers need to check the platform and activation region. For subscriptions, they need to know what’s included and for how long. I designed both types of product cards and the checkout flow, then put the shared components into a UI kit.",
+      "photos": [
+        "Keys Store storefront",
+        "Mobile storefront",
+        "Choosing a subscription",
+        "Checkout on a tablet"
+      ],
+      "contact": "I founded KADO. I’m looking to join a product team as a remote product designer.",
+      "screens": [
+        {
+          "label": "Wallets",
+          "text": "Trassa lets drivers store money or fuel. I gave each wallet a distinct cover so drivers can tell rubles from liters before paying."
+        },
+        {
+          "label": "Top up",
+          "text": "Drivers can top up without leaving the wallet screen. A panel opens over it so they can enter the amount."
+        },
+        {
+          "label": "Fuel card",
+          "text": "Company fuel cards come with restrictions. I put the cardholder’s name and the list of permitted fuels on the same screen."
+        }
+      ]
+    }
   }
 }

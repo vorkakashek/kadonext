@@ -6,7 +6,7 @@ import serviceRoutes from './app/data/serviceRoutes.json'
 const fontAssetUrl = (file: string) => `/fonts/fixel/${file}`
 const fontFacesCss = `@font-face{font-family:"Fixel Critical";src:url("${fontAssetUrl('FixelCritical.woff2')}") format("woff2");font-style:normal;font-weight:100 900;font-stretch:87.5% 100%;font-display:swap}@font-face{font-family:"Fixel";src:url("${fontAssetUrl('FixelVariable.woff2')}") format("woff2");font-style:normal;font-weight:100 900;font-stretch:87.5% 100%;font-display:swap}`
 
-const contentRoutes = ['/', '/projects', ...serviceRoutes.map(item => item.path), '/privacy', '/consent', ...homeCaseIds.map(id => `/projects/${id}`), '/projects/sidequest/interactive']
+const contentRoutes = ['/', '/projects', '/design-engineer', '/product-designer', ...serviceRoutes.map(item => item.path), '/privacy', '/consent', ...homeCaseIds.map(id => `/projects/${id}`), '/projects/sidequest/interactive']
 const localizedContentRoutes = ['ru', 'en'].flatMap(locale => (
   contentRoutes.map(path => `/${locale}${path}`)
 ))
@@ -192,7 +192,7 @@ export default defineNuxtConfig({
     // without doing compression work at request time.
     compressPublicAssets: true,
     prerender: {
-      routes: [...contentRoutes, ...localizedContentRoutes, '/ru/design-engineer', '/ru/product-designer', '/robots.txt', '/sitemap.xml'],
+      routes: [...contentRoutes, ...localizedContentRoutes, '/robots.txt', '/sitemap.xml'],
     },
   },
 

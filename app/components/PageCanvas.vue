@@ -18,7 +18,6 @@ import { CHIP_FIT_EASE, CHIP_FIT_S } from '~/utils/chipFit'
 import { setChipBgOrigin } from '~/utils/chipHoverBg'
 
 const { locale, t } = useI18n()
-const visibleFrames = computed(() => canvasFrames.filter(frame => !frame.locale || frame.locale === locale.value))
 const localePath = useLocalePath()
 const {
   activeSection,
@@ -88,7 +87,7 @@ let hoverClearTimer = 0
 const previewId = computed(() => hoverId.value ?? shownCurrentId.value)
 
 const previewFrame = computed(
-  () => visibleFrames.value.find((f) => f.id === previewId.value) ?? null,
+  () => canvasFrames.find((f) => f.id === previewId.value) ?? null,
 )
 
 /** Shots that have appeared stay parked under the next enter (no fade-out). */
@@ -1348,12 +1347,12 @@ onUnmounted(() => {
         <div ref="deskEl" class="page-canvas__desk">
           <nav
             class="pc-links"
-            :class="{ 'pc-links--extended': visibleFrames.length > 6 }"
+            :class="{ 'pc-links--extended': canvasFrames.length > 6 }"
             :aria-label="t('navigation.pagesLabel')"
             @pointerleave="onLinkLeave"
           >
             <div
-              v-for="(frame, index) in visibleFrames"
+              v-for="(frame, index) in canvasFrames"
               :key="frame.id"
               class="pc-link-shell"
               :class="{
@@ -1393,7 +1392,7 @@ onUnmounted(() => {
             aria-hidden="true"
           >
             <div class="pc-preview__sheet">
-              <template v-for="frame in visibleFrames" :key="frame.id">
+              <template v-for="frame in canvasFrames" :key="frame.id">
                 <img
                   v-if="previewShotShown(frame.id)"
                   class="pc-preview__shot"

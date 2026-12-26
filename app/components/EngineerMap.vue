@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { IconX, IconExternalLink, IconHome, IconPlus, IconMinus } from '@tabler/icons-vue'
 import type OpenSeadragon from 'openseadragon'
+import englishLabels from '~/data/farmLabels.en.json'
+
+const { locale } = useI18n()
+const copy = usePortfolioCopy()
+const labels: Record<string, string> = englishLabels
+function translate(text: string) {
+  return locale.value === 'en' ? labels[text] ?? text : text
+}
 
 type Pin = [
   x: number,
@@ -11,7 +19,7 @@ type Pin = [
   category: string,
   meta: { floorKnown: boolean; status: string; source: string },
 ]
-const props = defineProps<{ floor: string; active: boolean }>()
+const props = defineProps<{ floor: string; active: boolean; mapUrl: string }>()
 const base = '/design-engineer/farm/'
 const host = useTemplateRef('host')
 const layer = useTemplateRef('layer')
@@ -20,7 +28,7 @@ const category = ref('')
 const selection = shallowRef<Pin>()
 const card = useTemplateRef('card')
 const closeButton = useTemplateRef('closeButton')
-const floorNames: Record<string, string> = { b1: 'Подвал', '1f': '1 этаж', '2f': '2 этаж' }
+const floorNames = computed<Record<string, string>>(() => copy.value.map.floors)
 let trigger: HTMLElement | undefined
 let cardWidth = 0,
   cardHeight = 0
@@ -71,7 +79,8 @@ function placeCard(x: number, y: number, w: number, h: number) {
 }
 const failed = ref(false)
 const level = computed(() => points.value.filter((m) => m[2] === props.floor))
-const categories = computed(() => Array.from(new Set(level.value.map((m) => m[5]))).sort())
+const categories = computed(() => Array.from(new Set(level.value.map((m) => m[5])))
+  .sort((a, b) => translate(a).localeCompare(translate(b), locale.value)))
 const pins = computed(() => level.value.filter((m) => !category.value || m[5] === category.value))
 let viewer: OpenSeadragon.Viewer | undefined
 const controller = new AbortController()
@@ -170,16 +179,16 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="farm-map" @keydown.esc="selection && dismiss()">
-    <div ref="host" class="host" aria-label="Интерактивная карта Ферма" />
-    <a v-if="failed" href="https://ggflex.com/arena-breakout-infinite/farm">Открыть карту на GGFLEX</a>
+    <div ref="host" class="host" :aria-label="copy.map.title" />
+    <a v-if="failed" :href="mapUrl">{{ copy.map.open }}</a>
     <template v-else>
       <div ref="layer" class="pins">
         <button
           v-for="(pin, i) in pins"
           :key="pin[0] + '-' + pin[1] + '-' + i"
           type="button"
-          :title="pin[3]"
-          :aria-label="pin[3]"
+          :title="translate(pin[3])"
+          :aria-label="translate(pin[3])"
           aria-haspopup="dialog"
           :aria-expanded="selection === pin"
           data-button-hover="off"
@@ -188,11 +197,11 @@ onBeforeUnmount(() => {
           <img :src="base + 'pins/' + pin[4] + '.svg'" width="34" height="34" alt="" draggable="false" />
         </button>
       </div>
-      <FarmFilter v-if="active" v-model="category" :categories="categories" @open="selection = undefined" />
+      <FarmFilter v-if="active" v-model="category" :categories="categories" :label="translate" @open="selection = undefined" />
       <div class="zoom">
-        <button type="button" aria-label="Приблизить" @click="zoom(1.5)"><IconPlus /></button>
-        <button type="button" aria-label="Отдалить" @click="zoom(1 / 1.5)"><IconMinus /></button>
-        <button type="button" aria-label="Вернуться к мотелю" @click="reset"><IconHome /></button>
+        <button type="button" :aria-label="copy.map.zoomIn" @click="zoom(1.5)"><IconPlus /></button>
+        <button type="button" :aria-label="copy.map.zoomOut" @click="zoom(1 / 1.5)"><IconMinus /></button>
+        <button type="button" :aria-label="copy.map.reset" @click="reset"><IconHome /></button>
       </div>
       <section
         v-if="selection"
@@ -202,25 +211,25 @@ onBeforeUnmount(() => {
         class="popup"
         data-lenis-prevent
       >
-        <button ref="closeButton" type="button" aria-label="Закрыть метку" @click="dismiss">
+        <button ref="closeButton" type="button" :aria-label="copy.map.close" @click="dismiss">
           <IconX :size="16" />
         </button>
         <div class="kind">
           <img :src="base + 'pins/' + selection[4] + '.svg'" width="36" height="36" alt="" />{{
-            selection[5]
+            translate(selection[5])
           }}
         </div>
-        <h3 id="pin-title">{{ selection[3] }}</h3>
+        <h3 id="pin-title">{{ translate(selection[3]) }}</h3>
         <div class="meta">
-          <span>{{ selection[6].floorKnown ? floorNames[selection[2]] : 'Этаж не уточнён' }}</span>
-          <span>{{ selection[6].status }}</span>
+          <span>{{ selection[6].floorKnown ? floorNames[selection[2]] : copy.map.unknown }}</span>
+          <span>{{ translate(selection[6].status) }}</span>
         </div>
         <a
           v-if="selection[6].source.startsWith('https://')"
           :href="selection[6].source"
           target="_blank"
           rel="noopener noreferrer"
-          >Источник <IconExternalLink :size="14"
+          >{{ copy.map.source }} <IconExternalLink :size="14"
         /></a>
       </section>
     </template>

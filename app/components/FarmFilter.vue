@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { IconCheck, IconChevronDown } from '@tabler/icons-vue'
 
+const copy = usePortfolioCopy()
 const value = defineModel<string>({ required: true })
-const props = defineProps<{ categories: string[] }>()
+const props = defineProps<{ categories: string[]; label: (name: string) => string }>()
 const emit = defineEmits<{ open: [] }>()
 const options = computed(() => ['', ...props.categories])
+function optionLabel(name: string) {
+  return name ? props.label(name) : copy.value.map.all
+}
 const id = useId()
 const root = useTemplateRef('root')
 const list = useTemplateRef('list')
@@ -58,7 +62,7 @@ function keydown(event: KeyboardEvent) {
     if (!open.value) toggle()
     query = (Date.now() - typedAt > 700 ? '' : query) + key.toLowerCase()
     typedAt = Date.now()
-    const i = options.value.findIndex((name) => (name || 'Все метки').toLowerCase().startsWith(query))
+    const i = options.value.findIndex((name) => optionLabel(name).toLowerCase().startsWith(query))
     if (i >= 0) highlight(i)
   }
 }
@@ -70,17 +74,17 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside, true)
     <button
       type="button"
       role="combobox"
-      aria-label="Категория меток"
+      :aria-label="copy.map.category"
       :aria-expanded="open"
       :aria-controls="open ? id : undefined"
       :aria-activedescendant="open ? id + '-' + active : undefined"
       @keydown="keydown"
       @click="toggle"
     >
-      <span>{{ value || 'Все метки' }}</span
+      <span>{{ optionLabel(value) }}</span
       ><IconChevronDown :size="17" />
     </button>
-    <div v-if="open" :id="id" ref="list" role="listbox" aria-label="Категория меток" data-lenis-prevent>
+    <div v-if="open" :id="id" ref="list" role="listbox" :aria-label="copy.map.category" data-lenis-prevent>
       <div
         v-for="(name, i) in options"
         :id="id + '-' + i"
@@ -92,7 +96,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside, true)
         @pointermove="active = i"
         @click="choose(name)"
       >
-        <span>{{ name || 'Все метки' }}</span
+        <span>{{ optionLabel(name) }}</span
         ><IconCheck v-if="name === value" :size="16" />
       </div>
     </div>

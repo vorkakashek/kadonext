@@ -14,24 +14,25 @@ const waveLink = {
 const props = defineProps<{
   initial?: string
   title: 'design engineer' | 'product designer'
-  position: string
-  intro: string
   tone: string
-  skillsTitle: string
-  skills: [icon: Component, heading: string, text: string][]
-  steps: [label: string, description: string, visual: string | Component][]
-  featureTitle: string
-  feature: string[]
-  demoTitle: string
+  skillIcons: Component[]
+  stepVisuals: (string | Component)[]
   options: [string, string, string][]
   demoHref: string
-  demoLink: string
   showcaseTitle: string
-  showcase: string
   showcaseHref: string
-  photos: { src: string; alt: string }[]
+  photoUrls: string[]
 }>()
-const cv = '/design-engineer/Anton_Bersenev_CV.pdf'
+const { locale } = useI18n()
+const copy = usePortfolioCopy()
+const page = computed(() => props.title === 'design engineer' ? copy.value.designEngineer : copy.value.productDesigner)
+const steps = computed(() => page.value.steps.map(
+  ({ label, text }, i): [string, string, string | Component] => [label, text, props.stepVisuals[i]!],
+))
+const photos = computed(() => props.photoUrls.map((src, i) => ({ src, alt: page.value.photos[i]! })))
+const cv = computed(() => locale.value === 'en'
+  ? '/design-engineer/Anton_Bersenev_CV_EN.pdf'
+  : '/design-engineer/Anton_Bersenev_CV.pdf')
 const assetUrl = useCdnAsset()
 const localePath = useLocalePath()
 const { navigateToSection } = useHomeSectionNavigation()
@@ -71,24 +72,24 @@ if (waiting.value) {
         <div class="identity">
           <img :src="assetUrl('/home/anton-avatar.webp')" width="72" height="72" alt="" />
           <div>
-            <strong>Антон Берсенев</strong>
+            <strong>{{ copy.name }}</strong>
             <div class="location">
               <IconMapPin size="1.1em" stroke="1.6" aria-hidden="true" />
-              Москва, удалённая работа
+              {{ copy.location }}
             </div>
           </div>
         </div>
         <div class="actions">
-          <a :href="cv" download data-button-hover>Скачать CV</a>
-          <a href="https://t.me/kadonext" aria-label="Написать в Telegram" data-button-hover>
+          <a :href="cv" download data-button-hover>{{ copy.download }}</a>
+          <a href="https://t.me/kadonext" :aria-label="copy.telegram" data-button-hover>
             <IconBrandTelegram size="1.1em" stroke="1.7" aria-hidden="true" />
             Telegram
           </a>
         </div>
       </div>
       <div class="intro-copy">
-        <h2>В вебе с 2014 года</h2>
-        <p>{{ intro }}</p>
+        <h2>{{ copy.since }}</h2>
+        <p>{{ page.intro }}</p>
       </div>
     </header>
 
@@ -122,23 +123,23 @@ if (waiting.value) {
               <picture>
                 <img
                   :src="assetUrl('/home/me-1024.webp')"
-                  alt="Антон Берсенев"
+                  :alt="copy.name"
                   width="1024"
                   height="1164"
                   loading="lazy"
                 />
               </picture>
               <div>
-                <h2>Антон<br />Берсенев</h2>
-                <p>Основал KADO. Сейчас ищу удалённую работу {{ position }} в продуктовой команде.</p>
+                <h2>{{ copy.name.replace(' ', '\n') }}</h2>
+                <p>{{ page.contact }}</p>
                 <div class="actions">
-                  <a href="https://t.me/kadonext" data-button-hover>Написать в Telegram</a>
+                  <a href="https://t.me/kadonext" data-button-hover>{{ copy.telegram }}</a>
                   <a :href="cv" download data-button-hover>
                     <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M5 10V2h9l5 5v3m-5-8v5h5M5 20v2h14v-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
                       <text x="12" y="18" text-anchor="middle" fill="currentColor" font-family="Arial, sans-serif" font-size="9" font-weight="700">PDF</text>
                     </svg>
-                    Скачать CV
+                    {{ copy.download }}
                   </a>
                 </div>
                 <a v-bind="waveLink" href="mailto:hello@kadonext.com">
@@ -150,19 +151,19 @@ if (waiting.value) {
           </FlowSurface>
         </div>
         <section class="caption skills" inert>
-          <h2>{{ skillsTitle }}</h2>
-          <template v-for="[icon, heading, text] in skills" :key="heading">
+          <h2>{{ page.skillsTitle }}</h2>
+          <template v-for="({ label, text }, i) in page.skills" :key="label">
             <h3>
-              <component :is="icon" class="skill-icon" size="1em" stroke="1.5" aria-hidden="true" />
-              {{ heading }}
+              <component :is="skillIcons[i]" class="skill-icon" size="1em" stroke="1.5" aria-hidden="true" />
+              {{ label }}
             </h3>
             <p>{{ text }}</p>
           </template>
         </section>
         <section class="caption feature" inert>
-          <h2>{{ featureTitle }}</h2>
+          <h2>{{ page.featureTitle }}</h2>
           <div class="feature-body" :class="{ ggflex: title === 'design engineer' }">
-            <p v-for="(text, i) in feature" :key="text">
+            <p v-for="(text, i) in page.feature" :key="text">
               <template v-if="title === 'design engineer'">
                 <img v-if="!i" class="feature-mark" src="/design-engineer/ggflex.svg" alt="" />
                 <IconMapPin v-else class="feature-mark" aria-hidden="true" />
@@ -173,7 +174,7 @@ if (waiting.value) {
           </div>
         </section>
         <section class="caption demo" :class="{ 'map-demo': title === 'design engineer' }" inert>
-          <h2>{{ demoTitle }}</h2>
+          <h2>{{ page.demoTitle }}</h2>
           <p>{{ description }}</p>
           <div class="options">
             <button
@@ -186,26 +187,26 @@ if (waiting.value) {
               <span>{{ label }}</span>
             </button>
           </div>
-          <a v-bind="waveLink" :href="demoHref">{{ demoLink }}<TextLinkWave /></a>
+          <a v-bind="waveLink" :href="demoHref">{{ page.demoLink }}<TextLinkWave /></a>
         </section>
         <section class="caption showcase" inert>
           <h2>{{ showcaseTitle }}</h2>
-          <p>{{ showcase }}</p>
-          <NuxtLink v-bind="waveLink" :to="showcaseHref">
-            Смотреть кейс {{ showcaseTitle }}<TextLinkWave />
+          <p>{{ page.showcase }}</p>
+          <NuxtLink v-bind="waveLink" :to="localePath(showcaseHref)">
+            {{ copy.viewCase.replace('{project}', showcaseTitle) }}<TextLinkWave />
           </NuxtLink>
         </section>
       </div>
 
       <div class="runway" aria-hidden="true" />
     </div>
-    <nav class="portfolio-nav" aria-label="Другие страницы и контакты">
-      <NuxtLink v-bind="waveLink" :to="localePath('/')">Главная<TextLinkWave /></NuxtLink>
-      <NuxtLink v-bind="waveLink" :to="localePath('/projects')">Портфолио<TextLinkWave /></NuxtLink>
+    <nav class="portfolio-nav" :aria-label="copy.navigation">
+      <NuxtLink v-bind="waveLink" :to="localePath('/')">{{ copy.home }}<TextLinkWave /></NuxtLink>
+      <NuxtLink v-bind="waveLink" :to="localePath('/projects')">{{ copy.projects }}<TextLinkWave /></NuxtLink>
       <NuxtLink v-bind="waveLink" :to="localePath(otherRole.path)" lang="en">
         {{ otherRole.label }}<TextLinkWave />
       </NuxtLink>
-      <a v-bind="waveLink" :href="localePath('/#contact')" @click="openContacts">Контакты<TextLinkWave /></a>
+      <a v-bind="waveLink" :href="localePath('/#contact')" @click="openContacts">{{ copy.contact }}<TextLinkWave /></a>
     </nav>
   </main>
 </template>

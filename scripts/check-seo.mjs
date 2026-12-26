@@ -223,6 +223,17 @@ for (const fallback of ['200.html', '404.html']) {
   assert.match(entries[0].content, /noindex/, `${fallback}: never index fallbacks`)
 }
 for (const locale of locales) {
+  const cv = '/design-engineer/Anton_Bersenev_CV' + (locale === 'en' ? '_EN' : '') + '.pdf'
+  assert.ok(existsSync(fileFor(cv)), `Missing ${locale} CV`)
+  for (const [role, project] of [['design-engineer', 'audience'], ['product-designer', 'keys-store']]) {
+    const path = `/${locale}/${role}`
+    const html = htmlFor(path)
+    const links = tags(html, 'a').map(tag => tag.href)
+    assert.equal(metaValue(html, 'og:url', path), site + path)
+    assert.deepEqual(links.filter(href => href?.endsWith('.pdf')), [cv, cv], `${path} CV downloads`)
+    assert.ok(links.includes(`/${locale}/projects/${project}`), `${path} localized case study`)
+    if (locale === 'en') assert.doesNotMatch(html.match(/<main\b[\s\S]*?<\/main>/)?.[0], /\p{Script=Cyrillic}/u, path)
+  }
   const homeLinks = tags(htmlFor(`/${locale}/`), 'a').map(tag => tag.href)
   assert.ok(homeLinks.includes(`/${locale}/projects`), `${locale} home must link to its project catalog in initial HTML`)
   const catalogLinks = tags(htmlFor(`/${locale}/projects`), 'a').map(tag => tag.href)
